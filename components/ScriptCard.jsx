@@ -45,17 +45,20 @@ const SIZE_PRESETS = {
   },
   quarter: {
     key: "quarter",
-    label: "۱/۴ برگه‌ی A4 (کارت‌های بزرگ‌تر، همون منطق ۱/۸)",
-    tileWMm: 148.5,
-    tileHMm: 105,
+    label: "۱/۴ برگه‌ی A4 = ۴ کارت A6 عمودی روی A4 عمودی (تک‌رو)",
+    tileWMm: 105,
+    tileHMm: 148.5,
     cols: 2,
     rows: 2,
     padXMm: 7,
     padTopMm: 10,
-    padBottomMm: 6,
-    fontScale: 1.6,
+    padBottomMm: 8,
+    fontScale: 1.25,
     gridClassName: "print-sheet-booklet--quarter",
     fontFamily: '"B Nazanin", Tahoma, "Vazirmatn", sans-serif',
+    // کاغذ این اندازه A4 «عمودی» است (برخلاف ۱/۸ که افقی است)
+    pageSizeMm: "210mm 297mm",
+    uniformFont: true,
   },
 };
 
@@ -189,6 +192,21 @@ function paginateForPrint(segments, fontSizePt = PRINT_FONT_PT, preset = SIZE_PR
       });
     });
   });
+
+  // اندازه‌ی «بزرگ»: همه‌ی خط‌ها هم‌اندازه (مثل نمونه‌ی مرجع)؛ فقط
+  // خط‌هایی که حتی با ۸۰٪ اندازه‌ی پایه هم جا نشوند جداگانه کوچک‌تر می‌شوند.
+  if (preset.uniformFont) {
+    const lineBlocks = blocks.filter((b) => b.type === "line");
+    if (lineBlocks.length > 0) {
+      const sizes = lineBlocks.map((b) => b.fontSizePt || fontSizePt);
+      const floorPt = fontSizePt * 0.8;
+      const uniformPt = Math.round(Math.max(Math.min(...sizes), floorPt) * 100) / 100;
+      lineBlocks.forEach((b) => {
+        const own = b.fontSizePt || fontSizePt;
+        b.fontSizePt = own >= uniformPt ? uniformPt : own;
+      });
+    }
+  }
 
   // مرحله‌ی دوم: با همان ظرف مخفی، خط‌به‌خط واقعاً می‌چینیم و ارتفاع
   // واقعی DOM را چک می‌کنیم تا بفهمیم کِی کارت واقعاً پر شده — نه بر
@@ -629,6 +647,9 @@ export function PrintBooklet({ script, segments, sizeMode = "eighth" }) {
   if (layout.mode === "simplex") {
     return (
       <div className="print-only">
+        {preset.pageSizeMm && (
+          <style>{`@media print { @page { size: ${preset.pageSizeMm}; margin: 0; } }`}</style>
+        )}
         {layout.pages.map((pageSlots, i) => (
           <BookletFace
             pages={pageSlots}
