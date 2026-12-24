@@ -806,3 +806,39 @@ textarea:focus-visible {
     opacity: 0.85;
   }
 }
+/* ===================== صفحه جستجو ===================== */
+.recent-head,
+.recent-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recent-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.recent-item button,
+.recent-clear {
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font: inherit;
+  padding: 12px 6px;
+  cursor: pointer;
+}
+
+.recent-item button:first-child {
+  flex: 1;
+  text-align: start;
+}
+
+.recent-clear {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.home-search a.category-search-input {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}

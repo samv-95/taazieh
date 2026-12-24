@@ -1,29 +1,22 @@
-import { useState } from "react";
+import Link from "next/link";
 import Layout from "../components/Layout";
 import ProtectedRoute from "../components/ProtectedRoute";
 import BannerSlider from "../components/BannerSlider";
 import CategorizedScripts from "../components/CategorizedScripts";
 
 function Home() {
-  const [query, setQuery] = useState("");
-
   return (
     <>
       <div className="home-search">
-        <input
-          type="search"
-          className="category-search-input"
-          aria-label="جست‌وجوی نقش اصلی"
-          placeholder="جست‌وجوی نقش اصلی… مثلاً: امام"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+        <Link href="/search" className="category-search-input">
+          جست‌وجوی نقش اصلی… مثلاً: امام
+        </Link>
       </div>
 
       <BannerSlider />
 
       <div className="container">
-        <CategorizedScripts query={query} />
+        <CategorizedScripts />
       </div>
     </>
   );
