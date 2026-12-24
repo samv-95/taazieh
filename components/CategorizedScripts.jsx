@@ -2,9 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "../lib/supabase";
 
-export default function CategorizedScripts() {
+export default function CategorizedScripts({ query = "" }) {
   const [scripts, setScripts] = useState(null);
-  const [query, setQuery] = useState("");
   const [openCategories, setOpenCategories] = useState({});
 
   useEffect(() => {
@@ -54,7 +53,7 @@ export default function CategorizedScripts() {
       return next;
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query]);
+  }, [query, categories]);
 
   const toggle = (name) => setOpenCategories((prev) => ({ ...prev, [name]: !prev[name] }));
 
@@ -69,14 +68,6 @@ export default function CategorizedScripts() {
 
   return (
     <div className="category-search">
-      <input
-        type="text"
-        className="category-search-input"
-        placeholder="جست‌وجوی نقش اصلی… مثلاً: امام"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
-
       {filteredCategories.length === 0 && <p className="hint">چیزی پیدا نشد.</p>}
 
       <div className="category-list">

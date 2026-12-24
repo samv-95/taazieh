@@ -669,6 +669,18 @@ textarea:focus-visible {
   margin-bottom: 18px;
 }
 
+.home-search {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 30px 16px;
+}
+
+.home-search .category-search-input {
+  display: block;
+  margin-bottom: 0;
+}
+
 .category-search-input:focus {
   outline: 2px solid var(--color-gold-bright);
 }
